@@ -32,8 +32,8 @@ function DashboardPreview({ dashboard, open, onToggle }) {
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="grid gap-0 border-t border-white/8 lg:grid-cols-[0.92fr_1.08fr]">
-              <div className="relative self-start overflow-hidden border-b border-white/8 bg-slate-950/80 lg:sticky lg:top-24 lg:border-b-0 lg:border-r lg:border-white/8">
+            <div className="grid min-w-0 gap-0 border-t border-white/8 lg:grid-cols-[minmax(340px,0.72fr)_minmax(0,1.28fr)]">
+              <div className="relative min-w-0 self-start overflow-hidden border-b border-white/8 bg-slate-950/80 lg:sticky lg:top-24 lg:border-b-0 lg:border-r lg:border-white/8">
                 <img src={dashboard.image} alt={`${dashboard.title} report preview`} loading="lazy" className="aspect-video w-full object-contain" />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 via-transparent to-transparent" />
                 <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-slate-950/80 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-cyan-100">
@@ -42,9 +42,9 @@ function DashboardPreview({ dashboard, open, onToggle }) {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-5 p-6 sm:p-8">
-                <div className="grid gap-4 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+              <div className="flex min-w-0 flex-col gap-5 p-6 sm:p-8">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="min-w-0 rounded-2xl border border-white/8 bg-white/[0.03] p-4">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">Requirements</p>
                     <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-muted">
                       {dashboard.requirements.map((item) => (
@@ -56,7 +56,7 @@ function DashboardPreview({ dashboard, open, onToggle }) {
                     </ul>
                   </div>
 
-                  <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+                  <div className="min-w-0 rounded-2xl border border-white/8 bg-white/[0.03] p-4">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">Structure</p>
                     <ul className="mt-3 space-y-2 text-sm leading-relaxed text-ink-muted">
                       {dashboard.structure.map((item) => (
@@ -68,7 +68,7 @@ function DashboardPreview({ dashboard, open, onToggle }) {
                     </ul>
                   </div>
 
-                  <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+                  <div className="min-w-0 rounded-2xl border border-white/8 bg-white/[0.03] p-4 sm:col-span-2">
                     <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">Workflow</p>
                     <ol className="mt-3 space-y-2 text-sm leading-relaxed text-ink-muted">
                       {dashboard.workflow.map((item, index) => (
@@ -83,29 +83,29 @@ function DashboardPreview({ dashboard, open, onToggle }) {
                   </div>
                 </div>
 
-                <div className="grid gap-4 lg:grid-cols-[1.05fr_0.95fr]">
-                  <div className="rounded-3xl border border-white/8 bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.12),transparent_28%),radial-gradient(circle_at_80%_0%,rgba(52,211,153,0.1),transparent_24%),linear-gradient(180deg,rgba(15,23,42,0.96),rgba(3,7,18,0.96))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-                    <div className="flex items-center justify-between gap-4 border-b border-white/8 pb-4">
-                      <div>
+                <div className="grid min-w-0 gap-5">
+                  <div className="min-w-0 rounded-3xl border border-white/8 bg-[radial-gradient(circle_at_20%_20%,rgba(56,189,248,0.12),transparent_28%),radial-gradient(circle_at_80%_0%,rgba(52,211,153,0.1),transparent_24%),linear-gradient(180deg,rgba(15,23,42,0.96),rgba(3,7,18,0.96))] p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
+                    <div className="flex flex-col items-start gap-3 border-b border-white/8 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="min-w-0">
                         <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-ink-muted">Dashboard canvas</p>
                         <h4 className="mt-2 font-heading text-xl font-semibold text-ink">{dashboard.title}</h4>
                       </div>
-                      <span className="rounded-full border border-accent-blue/20 bg-accent-blue/10 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent-blue">
+                      <span className="max-w-full shrink-0 whitespace-nowrap rounded-full border border-accent-blue/20 bg-accent-blue/10 px-3 py-1 text-center text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-accent-blue">
                         Visual format
                       </span>
                     </div>
 
-                    <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                    <div className="mt-5 grid gap-3 sm:grid-cols-2">
                       {dashboard.visualMetrics.map((metric) => (
-                        <div key={metric.label} className="rounded-2xl border border-white/8 bg-white/[0.04] p-4">
+                        <div key={metric.label} className="min-w-0 rounded-2xl border border-white/8 bg-white/[0.04] p-4">
                           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-ink-muted">{metric.label}</p>
                           <p className="mt-3 font-heading text-2xl font-semibold text-ink">{metric.value}</p>
                         </div>
                       ))}
                     </div>
 
-                    <div className="mt-5 grid gap-4 lg:grid-cols-[1fr_0.88fr]">
-                      <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+                    <div className="mt-5 grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(220px,0.88fr)]">
+                      <div className="min-w-0 rounded-2xl border border-white/8 bg-white/[0.03] p-4">
                         <div className="flex items-center justify-between gap-3">
                           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">Trend view</p>
                           <TrendingUp className="h-4 w-4 text-accent-emerald" aria-hidden="true" />
@@ -126,7 +126,7 @@ function DashboardPreview({ dashboard, open, onToggle }) {
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+                      <div className="min-w-0 rounded-2xl border border-white/8 bg-white/[0.03] p-4">
                         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink-muted">KPI focus</p>
                         <div className="mt-4 flex flex-wrap gap-2">
                           {dashboard.kpis.map((kpi) => (
@@ -152,20 +152,20 @@ function DashboardPreview({ dashboard, open, onToggle }) {
                     </div>
                   </div>
 
-                  <div className="overflow-hidden rounded-3xl border border-white/8 bg-slate-950/80 p-4">
-                    <div className="flex items-center justify-between gap-3 border-b border-white/8 pb-4">
-                      <div>
+                  <div className="min-w-0 overflow-hidden rounded-3xl border border-white/8 bg-slate-950/80 p-5">
+                    <div className="flex flex-col items-start gap-3 border-b border-white/8 pb-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="min-w-0">
                         <p className="text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-ink-muted">Selected project</p>
                         <p className="mt-2 font-heading text-lg font-semibold text-ink">{dashboard.title}</p>
                       </div>
-                      <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ink-muted">
-                        {dashboard.id.replace(/-/g, ' ')}
+                      <span className="shrink-0 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+                        Power BI
                       </span>
                     </div>
 
-                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <div className="mt-4 grid auto-rows-fr gap-3 sm:grid-cols-2">
                       {dashboard.requirements.map((item) => (
-                        <div key={item} className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
+                        <div key={item} className="h-full min-w-0 rounded-2xl border border-white/8 bg-white/[0.03] p-4 sm:last:col-span-2">
                           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-ink-muted">Requirement</p>
                           <p className="mt-2 text-sm leading-relaxed text-ink">{item}</p>
                         </div>
