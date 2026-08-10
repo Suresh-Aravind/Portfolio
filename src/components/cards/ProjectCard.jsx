@@ -22,28 +22,44 @@ export default function ProjectCard({ project }) {
         </div>
 
         <h3 className="font-heading text-lg font-semibold text-ink">{project.title}</h3>
-        <p className="text-sm leading-relaxed text-ink-muted">{project.description}</p>
+        {project.institution && <p className="-mt-2 text-xs font-medium text-accent-emerald">{project.institution}</p>}
+        {project.descriptionLinksToCaseStudy ? (
+          <Link
+            to={`/projects/${project.id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open the ${project.title} project description in a new tab`}
+            className="rounded-lg text-sm leading-relaxed text-ink-muted transition-colors duration-200 hover:text-accent-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/70"
+          >
+            {project.description}
+          </Link>
+        ) : (
+          <p className="text-sm leading-relaxed text-ink-muted">{project.description}</p>
+        )}
 
-        <div className="flex flex-wrap gap-1.5">
-          {project.technologies.slice(0, 4).map((tech) => (
-            <span
-              key={tech}
-              className="rounded-full border border-ink-muted/15 px-2.5 py-1 text-[0.65rem] font-medium text-ink-muted"
-            >
-              {tech}
-            </span>
-          ))}
-        </div>
+        {project.technologies?.length > 0 && (
+          <div className="flex flex-wrap gap-1.5">
+            {project.technologies.slice(0, 4).map((tech) => (
+              <span
+                key={tech}
+                className="rounded-full border border-ink-muted/15 px-2.5 py-1 text-[0.65rem] font-medium text-ink-muted"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        )}
 
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
           {project.hasCaseStudy && (
             <Link
               to={`/projects/${project.id}`}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
+              aria-label={`${project.caseStudyLabel || 'Case Study'} for ${project.title} (opens in a new tab)`}
               className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-accent-blue to-accent-emerald px-4 py-2 font-heading text-xs font-semibold text-base"
             >
-              Case Study
+              {project.caseStudyLabel || 'Case Study'}
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           )}

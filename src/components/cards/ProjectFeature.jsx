@@ -31,7 +31,20 @@ export default function ProjectFeature({ project, reverse = false, fullWidth = f
           </div>
 
           <h3 className="font-heading text-2xl font-semibold text-ink sm:text-[1.7rem]">{project.title}</h3>
-          <p className="text-sm leading-relaxed text-ink-muted sm:text-base">{project.description}</p>
+          {project.institution && <p className="-mt-2 text-sm font-medium text-accent-emerald">{project.institution}</p>}
+          {project.descriptionLinksToCaseStudy ? (
+            <Link
+              to={`/projects/${project.id}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open the ${project.title} project description in a new tab`}
+              className="rounded-lg text-sm leading-relaxed text-ink-muted transition-colors duration-200 hover:text-accent-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-blue/70 sm:text-base"
+            >
+              {project.description}
+            </Link>
+          ) : (
+            <p className="text-sm leading-relaxed text-ink-muted sm:text-base">{project.description}</p>
+          )}
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
@@ -44,16 +57,18 @@ export default function ProjectFeature({ project, reverse = false, fullWidth = f
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
-            {project.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-ink-muted/15 px-3 py-1 text-xs font-medium text-ink-muted"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
+          {project.technologies?.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {project.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-ink-muted/15 px-3 py-1 text-xs font-medium text-ink-muted"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
 
           <div className="flex items-start gap-2 rounded-xl bg-accent-emerald/10 p-3 text-sm text-ink">
             <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-accent-emerald" aria-hidden="true" />
@@ -65,10 +80,11 @@ export default function ProjectFeature({ project, reverse = false, fullWidth = f
               <Link
                 to={`/projects/${project.id}`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
+                aria-label={`${project.caseStudyLabel || 'View Case Study'} for ${project.title} (opens in a new tab)`}
                 className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-blue to-accent-emerald px-5 py-2.5 font-heading text-sm font-semibold text-base"
               >
-                View Case Study
+                {project.caseStudyLabel || 'View Case Study'}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             )}

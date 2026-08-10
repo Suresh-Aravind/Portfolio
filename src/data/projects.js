@@ -99,8 +99,91 @@ export const projects = [
     hasCaseStudy: true,
   },
   {
-    id: 'business-performance-dashboard',
+    id: 'rit-coe-hall-allotment-erp',
     number: '03',
+    title: 'RIT_COE Exam Hall Allotment ERP',
+    category: 'Business Systems',
+    categoryLabel: 'Academic ERP',
+    layout: 'image-left',
+    institution: 'Ramco Institute of Technology - RIT_COE',
+    description:
+      'An examination-management module for the RIT_COE ERP at Ramco Institute of Technology that connects hall setup, exam details, student hall allotment and department-wise attendance in one workflow.',
+    problem:
+      'Hall capacity, examination details, student assignments and attendance must stay connected so staff can prepare the correct hall and student list without repeating the same information across separate records.',
+    solution:
+      'Created a guided ERP workflow that stores hall names and bench capacity, uses those halls during exam setup, loads the relevant student list after confirmation, supports student-to-hall allocation and carries the process into department-wise attendance.',
+    keyFeatures: [
+      'Hall entry with hall name and number of benches',
+      'Exam setup by degree, department, year and semester',
+      'Exam date and course title selection',
+      'Hall choices populated from saved Hall Entry records',
+      'Student list loaded after clicking Proceed',
+      'Student selection and hall allotment',
+      'Department-wise attendance management',
+    ],
+    technologies: [],
+    keyResult:
+      'Connected hall entry, exam setup, student selection, hall allotment and attendance in one structured ERP workflow.',
+    role:
+      'Contributed to the hall entry, exam setup, student allotment and department attendance modules.',
+    objectives: [
+      'Record each hall with its hall name and number of benches',
+      'Set up examinations by degree, department, year, semester, exam date and course title',
+      'Reuse halls entered on the Hall Entry page during examination allotment',
+      'Load the relevant student names and allocate selected students to a hall',
+      'Manage attendance for all students in the selected department',
+    ],
+    structure: [
+      {
+        title: 'Hall Entry Page',
+        detail: 'Enter the hall name and number of benches so the hall can be reused during exam setup.',
+      },
+      {
+        title: 'Exam Setup Page',
+        detail: 'Choose the degree, department, year, semester, exam date, course title and a saved hall.',
+      },
+      {
+        title: 'Student Allotment Page',
+        detail: 'Click Proceed to load student names, select the required students and allocate them to the hall.',
+      },
+      {
+        title: 'Attendance Page',
+        detail: 'View students department-wise and manage their examination attendance.',
+      },
+    ],
+    workflow: [
+      'Enter the hall name and number of benches on the Hall Entry page',
+      'Select the degree, department, year, semester, exam date and course title',
+      'Choose a hall populated from the Hall Entry page',
+      'Click Proceed to load the relevant student names',
+      'Select students and allocate them to the chosen hall',
+      'Use the Attendance page for all students in the department',
+    ],
+    challenges: [
+      'Keeping hall names and bench capacity consistent across exam schedules',
+      'Loading the correct students for the selected academic and examination details',
+      'Connecting student hall allocation with department-wise attendance',
+    ],
+    challengeSolutions: [
+      'Used Hall Entry as the reusable source for hall names and bench counts during exam setup',
+      'Placed the Proceed action after the required selections so students load for the confirmed exam context',
+      'Kept attendance as a connected department page within the same student-allotment workflow',
+    ],
+    outcomes: [
+      'A connected ERP flow for hall setup, examination setup, student allotment and attendance',
+      'Clear administrative steps that reduce repeated data entry across the examination process',
+    ],
+    lessons:
+      'Strengthened my understanding of ERP workflows, reusable master data, dependent selections, capacity planning and student-record management.',
+    githubUrl: '',
+    liveUrl: '',
+    hasCaseStudy: true,
+    descriptionLinksToCaseStudy: true,
+    caseStudyLabel: 'Open Project Description',
+  },
+  {
+    id: 'business-performance-dashboard',
+    number: '04',
     title: 'Business Performance Dashboard',
     category: 'Analytics',
     categoryLabel: 'Data Analytics',
@@ -141,7 +224,7 @@ export const projects = [
   },
   {
     id: 'student-performance-analysis',
-    number: '04',
+    number: '05',
     title: 'Student Performance Analysis',
     category: 'Analytics',
     categoryLabel: 'Education Analytics',
@@ -180,7 +263,7 @@ export const projects = [
   },
   {
     id: 'interactive-3d-portfolio',
-    number: '05',
+    number: '06',
     title: 'Interactive 3D Portfolio',
     category: 'Web Development',
     categoryLabel: 'Frontend Development',
@@ -223,7 +306,7 @@ export const projects = [
   },
   {
     id: 'hr-dashboard-power-bi',
-    number: '06',
+    number: '07',
     title: 'HR Dashboard - Power BI',
     category: 'Analytics',
     categoryLabel: 'People Analytics',
@@ -267,7 +350,7 @@ export const projects = [
   },
   {
     id: 'amazon-movies-shows-power-bi',
-    number: '07',
+    number: '08',
     title: 'Amazon Movies & Shows - Power BI',
     category: 'Analytics',
     categoryLabel: 'Entertainment Analytics',
