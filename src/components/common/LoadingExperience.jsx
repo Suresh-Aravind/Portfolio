@@ -84,7 +84,7 @@ export default function LoadingExperience({ onComplete }) {
               )}
             </div>
           </div>
-          <span className="sr-only">Loading SURESH ARAVIND R's portfolio</span>
+          <span className="sr-only">Loading SURESH ARAVIND R&apos;s portfolio</span>
         </motion.div>
       )}
     </AnimatePresence>
