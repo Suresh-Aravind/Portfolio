@@ -8,6 +8,14 @@ export const certifications = [
     credentialUrl: 'https://leetcode.com/',
   },
   {
+    id: 'leetcode-sql-50-badge',
+    name: 'SQL 50',
+    organisation: 'LeetCode',
+    date: 'Earned',
+    image: 'https://assets.leetcode.com/static_assets/others/Top_SQL_50.png',
+    credentialUrl: 'https://leetcode.com/studyplan/top-sql-50/',
+  },
+  {
     id: 'introduction-to-data-science-certificate',
     name: 'Introduction to Data Science',
     organisation: 'Cisco Networking Academy',
