@@ -61,10 +61,19 @@ export default function Contact() {
                     {personal.phoneDisplay}
                   </a>
                 </li>
-                <li className="flex items-center gap-3 text-sm text-ink-muted">
-                  <Mail className="h-4 w-4 shrink-0 text-accent-blue" aria-hidden="true" />
-                  <a href={personal.social.email} className="break-all hover:text-ink">
-                    {personal.email}
+                <li className="text-sm">
+                  <a
+                    href={personal.emailComposeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open Gmail to email Suresh Aravind at ${personal.email}`}
+                    className="group inline-flex max-w-full items-center gap-3 rounded-xl bg-gradient-to-r from-red-400 via-orange-300 to-yellow-300 px-3.5 py-2.5 font-semibold text-slate-950 shadow-[0_10px_28px_-14px_rgba(248,113,113,0.9)] transition-all duration-200 hover:-translate-y-0.5 hover:from-red-300 hover:via-orange-200 hover:to-yellow-200 hover:shadow-[0_14px_32px_-14px_rgba(250,204,21,0.8)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 active:translate-y-0"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-950/10">
+                      <Mail className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 break-all">{personal.email}</span>
+                    <ExternalLink className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                   </a>
                 </li>
               </ul>
