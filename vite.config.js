@@ -1,12 +1,15 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import { copyFile, mkdir, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
 function sitesStaticOutput() {
   return {
     name: 'sites-static-output',
     apply: 'build',
+    async buildStart() {
+      await rm(resolve('dist'), { recursive: true, force: true })
+    },
     async closeBundle() {
       const outputDirectory = resolve('dist')
       const serverDirectory = resolve(outputDirectory, 'server')
@@ -47,6 +50,7 @@ export default defineConfig({
     },
   },
   build: {
+    outDir: 'dist/client',
     target: 'es2019',
     sourcemap: false,
     rollupOptions: {

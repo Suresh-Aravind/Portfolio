@@ -1,3 +1,10 @@
+import dataAnalyticsCertificate from '../assets/certificates/data-analytics-essentials.png'
+import quantitativeAptitudeCertificate from '../assets/certificates/great-learning-quantitative-aptitude.png'
+import pythonBasicCertificate from '../assets/certificates/hackerrank-python-basic.png'
+import sqlBasicCertificate from '../assets/certificates/hackerrank-sql-basic.png'
+import dataScienceCertificate from '../assets/certificates/introduction-to-data-science.png'
+import managementQuizCertificate from '../assets/certificates/unstop-management-quiz.png'
+
 export const certifications = [
   {
     id: 'leetcode-pandas-badge',
@@ -20,31 +27,31 @@ export const certifications = [
     name: 'Introduction to Data Science',
     organisation: 'Cisco Networking Academy',
     date: '08 Oct 2025',
-    image: '/certificates/certificate-preview-data-science.svg',
-    credentialUrl: '/certificates/introduction-to-data-science.png',
+    image: dataScienceCertificate,
+    credentialUrl: dataScienceCertificate,
   },
   {
     id: 'data-analytics-essentials-certificate',
     name: 'Data Analytics Essentials',
     organisation: 'Cisco Networking Academy',
     date: '29 Jan 2025',
-    image: '/certificates/certificate-preview-data-analytics.svg',
-    credentialUrl: '/certificates/data-analytics-essentials.png',
+    image: dataAnalyticsCertificate,
+    credentialUrl: dataAnalyticsCertificate,
   },
   {
     id: 'hackerrank-python-basic',
     name: 'Python (Basic)',
     organisation: 'HackerRank',
     date: '16 Oct 2025',
-    image: '/certificates/hackerrank-python-basic.png',
-    credentialUrl: '/certificates/hackerrank-python-basic.png',
+    image: pythonBasicCertificate,
+    credentialUrl: pythonBasicCertificate,
   },
   {
     id: 'hackerrank-sql-basic',
     name: 'SQL (Basic)',
     organisation: 'HackerRank',
     date: '08 Jul 2026',
-    image: '/certificates/hackerrank-sql-basic.png',
+    image: sqlBasicCertificate,
     credentialUrl: '/certificates/hackerrank-sql-basic.pdf',
   },
   {
@@ -52,15 +59,15 @@ export const certifications = [
     name: 'Daily Quiz - Management: September Series',
     organisation: 'Unstop',
     date: '11 Sep 2025',
-    image: '/certificates/unstop-management-quiz.png',
-    credentialUrl: '/certificates/unstop-management-quiz.png',
+    image: managementQuizCertificate,
+    credentialUrl: managementQuizCertificate,
   },
   {
     id: 'great-learning-quantitative-aptitude',
     name: 'Quantitative Aptitude Basics',
     organisation: 'Great Learning Academy',
     date: 'Nov 2024',
-    image: '/certificates/great-learning-quantitative-aptitude.png',
-    credentialUrl: '/certificates/great-learning-quantitative-aptitude.png',
+    image: quantitativeAptitudeCertificate,
+    credentialUrl: quantitativeAptitudeCertificate,
   },
 ]

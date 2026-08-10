@@ -1,8 +1,12 @@
+import amazonPrimeDashboard from '../assets/dashboards/amazon-prime-video-analysis-dashboard.png'
+import hrAnalyticsDashboard from '../assets/dashboards/hr-analytics-dashboard.png'
+import tamilMoviesDashboard from '../assets/dashboards/tamil-movies-analysis-dashboard.png'
+
 export const dashboards = [
   {
     id: 'amazon-prime-video-shows-dashboard',
     title: 'Amazon Prime Video Shows Analysis Dashboard',
-    image: '/visuals/amazon-prime-video-analysis-dashboard.png',
+    image: amazonPrimeDashboard,
     objective:
       'Explore streaming catalogue patterns by content type, genre, release year and audience-facing trends.',
     kpis: ['Titles by genre', 'Release trends', 'Content split', 'Catalogue growth'],
@@ -36,7 +40,7 @@ export const dashboards = [
   {
     id: 'hr-analytics-dashboard',
     title: 'HR Dashboard - Power BI',
-    image: '/visuals/hr-analytics-dashboard.png',
+    image: hrAnalyticsDashboard,
     objective:
       'Track workforce metrics, retention patterns and HR decision points in a clear and interactive layout.',
     kpis: ['Headcount', 'Attrition', 'Hiring mix', 'Department trends'],
@@ -70,7 +74,7 @@ export const dashboards = [
   {
     id: 'tamil-movies-analysis-dashboard',
     title: 'Tamil Movies Analysis Dashboard',
-    image: '/visuals/tamil-movies-analysis-dashboard.png',
+    image: tamilMoviesDashboard,
     objective:
       'Understand Tamil cinema patterns across genres, release periods, ratings and production trends.',
     kpis: ['Ratings', 'Genre mix', 'Release cadence', 'Popular titles'],
