@@ -18,7 +18,7 @@ export default function Timeline({ items }) {
         return (
           <div key={item.id} className="relative flex-1 pl-14 lg:pl-0 lg:pt-14">
             <span
-              className="absolute left-3 top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-accent-blue bg-base lg:left-1/2 lg:top-3 lg:-translate-x-1/2"
+              className="absolute left-3 top-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-accent-blue bg-canvas lg:left-1/2 lg:top-3 lg:-translate-x-1/2"
               aria-hidden="true"
             >
               <Briefcase className="h-2.5 w-2.5 text-accent-blue" />

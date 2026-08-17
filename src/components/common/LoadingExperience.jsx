@@ -58,7 +58,7 @@ export default function LoadingExperience({ onComplete }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[200] flex items-center justify-center bg-base"
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-canvas"
           role="status"
           aria-live="polite"
         >

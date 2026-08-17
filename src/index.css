@@ -4,11 +4,11 @@
 
 :root {
   color-scheme: dark;
-  --theme-base: #050D19;
-  --theme-base-soft: #0C1728;
-  --theme-line: rgba(148, 163, 184, 0.24);
-  --theme-card-top: rgba(15, 27, 46, 0.88);
-  --theme-card-bottom: rgba(8, 16, 30, 0.82);
+  --theme-base: #06101c;
+  --theme-base-soft: #0a1627;
+  --theme-line: rgba(148, 163, 184, 0.14);
+  --theme-card-top: rgba(13, 27, 46, 0.92);
+  --theme-card-bottom: rgba(8, 19, 34, 0.94);
   --theme-accent: 14, 165, 233;
   --theme-accent-2: 20, 184, 166;
   --theme-warm: 245, 158, 11;
@@ -20,6 +20,11 @@
 
 html {
   scroll-behavior: smooth;
+}
+
+/* Keep section tops clear of the fixed floating navbar when jumping via anchor links */
+section[id] {
+  scroll-margin-top: 6rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -37,15 +42,14 @@ html {
 }
 
 body {
-  @apply bg-base text-ink font-body antialiased;
+  @apply bg-canvas text-ink font-body antialiased;
   background-image:
-    radial-gradient(ellipse 62% 52% at 18% 2%, rgba(var(--theme-accent), 0.14), transparent 58%),
-    radial-gradient(ellipse 55% 45% at 86% 18%, rgba(var(--theme-accent-2), 0.12), transparent 58%),
-    linear-gradient(140deg, #040A14 0%, var(--theme-base) 42%, var(--theme-base-soft) 100%);
+    radial-gradient(ellipse 55% 38% at 72% 0%, rgba(var(--theme-accent), 0.1), transparent 62%),
+    linear-gradient(180deg, #06101c 0%, #07111f 48%, #050c16 100%);
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
-  background-attachment: fixed;
+  min-width: 320px;
   overflow-x: hidden;
 }
 
@@ -146,7 +150,7 @@ body {
 }
 
 .font-heading {
-  font-family: 'Space Grotesk', 'Sora', sans-serif;
+  font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
 }
 
 .text-balance {
@@ -544,6 +548,126 @@ body {
 
 .container-shell {
   @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-10;
+}
+
+.section-wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.section-wrap--tinted {
+  background: linear-gradient(180deg, rgba(15, 29, 49, 0.42), rgba(8, 18, 32, 0.18));
+  border-block: 1px solid rgba(148, 163, 184, 0.055);
+}
+
+.surface-card {
+  position: relative;
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  background: linear-gradient(180deg, rgba(13, 27, 46, 0.92), rgba(8, 19, 34, 0.94));
+  border-radius: 1.5rem;
+  box-shadow: 0 22px 60px -38px rgba(2, 8, 23, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+.button-primary,
+.button-secondary,
+.button-quiet,
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.button-primary {
+  border: 1px solid #7dd3fc;
+  background: #7dd3fc;
+  color: #07111f;
+  padding: 0.75rem 1.1rem;
+  box-shadow: 0 16px 34px -18px rgba(125, 211, 252, 0.85);
+}
+
+.button-primary:hover {
+  border-color: #bae6fd;
+  background: #bae6fd;
+  transform: translateY(-1px);
+}
+
+.button-secondary {
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(255, 255, 255, 0.025);
+  color: #e2e8f0;
+  padding: 0.75rem 1.1rem;
+}
+
+.button-secondary:hover {
+  border-color: rgba(125, 211, 252, 0.38);
+  background: rgba(125, 211, 252, 0.06);
+  color: #f8fafc;
+}
+
+.button-quiet {
+  color: #94a3b8;
+  padding: 0.75rem 0.45rem;
+}
+
+.button-quiet:hover {
+  color: #bae6fd;
+}
+
+.icon-button {
+  width: 2.25rem;
+  min-height: 2.25rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 0.7rem;
+  color: #94a3b8;
+}
+
+.icon-button:hover {
+  border-color: rgba(125, 211, 252, 0.35);
+  background: rgba(125, 211, 252, 0.07);
+  color: #bae6fd;
+}
+
+.skill-chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(148, 163, 184, 0.13);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.025);
+  padding: 0.35rem 0.65rem;
+  color: #94a3b8;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hero-glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.hero-glow--one {
+  right: -10%;
+  top: 8%;
+  width: min(42vw, 560px);
+  aspect-ratio: 1;
+  background: rgba(14, 165, 233, 0.11);
+}
+
+.hero-glow--two {
+  bottom: 4%;
+  left: -10%;
+  width: min(30vw, 400px);
+  aspect-ratio: 1;
+  background: rgba(16, 185, 129, 0.055);
 }
 
 .portfolio-slide {

@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        base: {
+        canvas: {
           DEFAULT: '#020617',
           soft: '#0B1220',
           panel: '#111C30',

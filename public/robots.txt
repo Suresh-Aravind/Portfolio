@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sureshharavind.example.com/sitemap.xml
+Sitemap: https://suresh-aravind-data-portfolio.suresh13112005.chatgpt.site/sitemap.xml

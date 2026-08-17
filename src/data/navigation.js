@@ -1,7 +1,8 @@
 export const navItems = [
+  { id: 'work', label: 'Work' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
   { id: 'profile', label: 'About' },
-  { id: 'expertise', label: 'Expertise' },
-  { id: 'dashboards', label: 'Dashboards' },
   { id: 'certifications', label: 'Credentials' },
   { id: 'contact', label: 'Contact' },
 ]

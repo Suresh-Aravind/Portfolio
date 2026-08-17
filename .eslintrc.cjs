@@ -13,6 +13,15 @@ module.exports = {
   },
   settings: { react: { version: 'detect' } },
   plugins: ['react-refresh'],
+  ignorePatterns: ['dist/', 'node_modules/'],
+  overrides: [
+    {
+      files: ['src/components/hero/HeroCanvas.jsx', 'src/components/three/**/*.jsx'],
+      rules: {
+        'react/no-unknown-property': 'off',
+      },
+    },
+  ],
   rules: {
     'react/prop-types': 'off',
     'react/react-in-jsx-scope': 'off',

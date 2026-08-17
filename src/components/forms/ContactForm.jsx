@@ -1,8 +1,9 @@
 import { useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { motion, AnimatePresence } from 'framer-motion'
-import { CheckCircle2, Loader2, Send, TriangleAlert } from 'lucide-react'
+import { CheckCircle2, Loader2, Mail, Send, TriangleAlert } from 'lucide-react'
 import { emailConfig, isEmailConfigured } from '../../utils/emailConfig'
+import { personal } from '../../data/personal'
 
 const initialValues = { name: '', email: '', organisation: '', subject: '', message: '' }
 
@@ -24,7 +25,7 @@ function validate(values) {
 }
 
 const fieldClass =
-  'w-full rounded-xl border border-ink-muted/20 bg-base-panel/40 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 transition-colors duration-200 focus:border-accent-blue focus:outline-none'
+  'w-full rounded-xl border border-white/10 bg-slate-950/45 px-4 py-3 text-sm text-white placeholder:text-slate-600 transition duration-200 focus:border-sky-300/60 focus:outline-none focus:ring-4 focus:ring-sky-300/10'
 
 export default function ContactForm() {
   const formRef = useRef(null)
@@ -44,30 +45,39 @@ export default function ContactForm() {
     event.preventDefault()
     const validationErrors = validate(values)
     setErrors(validationErrors)
-    if (Object.keys(validationErrors).length > 0) return
+    if (Object.keys(validationErrors).length > 0) {
+      document.getElementById(Object.keys(validationErrors)[0])?.focus()
+      return
+    }
+
+    if (!isEmailConfigured) {
+      const body = [
+        `Name: ${values.name}`,
+        `Email: ${values.email}`,
+        values.organisation ? `Organisation: ${values.organisation}` : '',
+        '',
+        values.message,
+      ].filter(Boolean).join('\n')
+      window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(body)}`
+      setStatus('fallback')
+      return
+    }
 
     setStatus('loading')
 
     try {
-      if (isEmailConfigured) {
-        await emailjs.send(
-          emailConfig.serviceId,
-          emailConfig.templateId,
-          {
-            from_name: values.name,
-            reply_to: values.email,
-            organisation: values.organisation || 'Not specified',
-            subject: values.subject,
-            message: values.message,
-          },
-          { publicKey: emailConfig.publicKey }
-        )
-      } else {
-        await new Promise((resolve) => setTimeout(resolve, 900))
-        if (import.meta.env.DEV) {
-          console.info('EmailJS is not configured yet. Add credentials to .env to enable live sending.')
-        }
-      }
+      await emailjs.send(
+        emailConfig.serviceId,
+        emailConfig.templateId,
+        {
+          from_name: values.name,
+          reply_to: values.email,
+          organisation: values.organisation || 'Not specified',
+          subject: values.subject,
+          message: values.message,
+        },
+        { publicKey: emailConfig.publicKey }
+      )
       setStatus('success')
       setValues(initialValues)
       formRef.current?.reset()
@@ -82,13 +92,16 @@ export default function ContactForm() {
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-ink">
-            Full Name
+          <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-slate-200">
+            Full Name <span aria-hidden="true" className="text-sky-300">*</span>
           </label>
           <input
             id="name"
             name="name"
             type="text"
+            autoComplete="name"
+            required
+            aria-required="true"
             value={values.name}
             onChange={handleChange}
             aria-invalid={Boolean(errors.name)}
@@ -104,13 +117,16 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-ink">
-            Email Address
+          <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-200">
+            Email Address <span aria-hidden="true" className="text-sky-300">*</span>
           </label>
           <input
             id="email"
             name="email"
             type="email"
+            autoComplete="email"
+            required
+            aria-required="true"
             value={values.email}
             onChange={handleChange}
             aria-invalid={Boolean(errors.email)}
@@ -127,13 +143,14 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="organisation" className="mb-1.5 block text-sm font-medium text-ink">
+        <label htmlFor="organisation" className="mb-1.5 block text-sm font-medium text-slate-200">
           Organisation <span className="font-normal text-ink-muted">(optional)</span>
         </label>
         <input
           id="organisation"
           name="organisation"
           type="text"
+          autoComplete="organization"
           value={values.organisation}
           onChange={handleChange}
           className={fieldClass}
@@ -142,13 +159,15 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="subject" className="mb-1.5 block text-sm font-medium text-ink">
-          Subject
+        <label htmlFor="subject" className="mb-1.5 block text-sm font-medium text-slate-200">
+          Subject <span aria-hidden="true" className="text-sky-300">*</span>
         </label>
         <input
           id="subject"
           name="subject"
           type="text"
+          required
+          aria-required="true"
           value={values.subject}
           onChange={handleChange}
           aria-invalid={Boolean(errors.subject)}
@@ -164,13 +183,15 @@ export default function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-ink">
-          Message
+        <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-slate-200">
+          Message <span aria-hidden="true" className="text-sky-300">*</span>
         </label>
         <textarea
           id="message"
           name="message"
           rows={5}
+          required
+          aria-required="true"
           value={values.message}
           onChange={handleChange}
           aria-invalid={Boolean(errors.message)}
@@ -188,7 +209,7 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-accent-blue to-accent-emerald px-6 py-3 font-heading text-sm font-semibold text-base transition-opacity duration-200 disabled:opacity-70"
+        className="button-primary mt-2 w-full disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === 'loading' ? (
           <>
@@ -197,8 +218,8 @@ export default function ContactForm() {
           </>
         ) : (
           <>
-            Send Message
-            <Send className="h-4 w-4" aria-hidden="true" />
+            {isEmailConfigured ? 'Send message' : 'Open email draft'}
+            {isEmailConfigured ? <Send className="h-4 w-4" aria-hidden="true" /> : <Mail className="h-4 w-4" aria-hidden="true" />}
           </>
         )}
       </button>
@@ -226,6 +247,18 @@ export default function ContactForm() {
           >
             <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
             Something went wrong sending your message. Please try again or email me directly.
+          </motion.p>
+        )}
+        {status === 'fallback' && (
+          <motion.p
+            role="status"
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            className="flex items-center gap-2 rounded-xl bg-sky-300/10 px-4 py-3 text-sm text-sky-200"
+          >
+            <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+            Your email app has been opened with a draft. Please review it and press Send there.
           </motion.p>
         )}
       </AnimatePresence>

@@ -13,7 +13,7 @@ export default function ProjectVisual({ category, number, className = '' }) {
 
   return (
     <div
-      className={`project-visual relative flex items-center justify-center overflow-hidden rounded-2xl border border-accent-blue/15 bg-gradient-to-br from-base-panel/95 via-base-soft/90 to-base-panel/95 p-8 shadow-[inset_0_1px_0_rgba(248,250,252,0.08)] ${className}`}
+      className={`project-visual relative flex items-center justify-center overflow-hidden rounded-2xl border border-accent-blue/15 bg-gradient-to-br from-canvas-panel/95 via-canvas-soft/90 to-canvas-panel/95 p-8 shadow-[inset_0_1px_0_rgba(248,250,252,0.08)] ${className}`}
       aria-hidden="true"
     >
       <span className="absolute -right-4 -top-6 z-10 font-heading text-8xl font-bold text-ink-muted/[0.06]">

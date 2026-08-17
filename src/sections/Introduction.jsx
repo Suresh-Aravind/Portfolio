@@ -1,94 +1,56 @@
 import { motion } from 'framer-motion'
-import SectionLabel from '../components/common/SectionLabel'
-import GlassPanel from '../components/common/GlassPanel'
-import { personal, introLabels } from '../data/personal'
-
-const floatingLabelPositions = [
-  'left-[-14px] top-8 sm:left-[-22px]',
-  'right-[-10px] top-1/3 sm:right-[-18px]',
-  'left-1/4 bottom-[-16px]',
-]
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
+import SectionHeading from '../components/common/SectionHeading'
+import { personal } from '../data/personal'
 
 export default function Introduction() {
   return (
-    <section id="profile" className="relative py-24 sm:py-28" aria-label="Professional introduction">
-      <div className="container-shell grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-16">
-        <motion.div
-          initial={{ opacity: 0, x: -24 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="relative mx-auto w-full max-w-sm"
-        >
-          <div className="relative overflow-hidden rounded-[2rem] border border-ink-muted/15 bg-gradient-to-br from-base-panel to-base-soft p-2 shadow-glass">
-            <div className="flex aspect-[4/5] items-center justify-center rounded-[1.6rem] bg-gradient-to-br from-accent-blue/15 via-base-panel to-accent-emerald/10">
-              <div className="flex h-28 w-28 items-center justify-center rounded-full border border-ink-muted/20 bg-base/60 font-heading text-4xl font-bold text-ink">
-                SAR
-              </div>
-            </div>
-          </div>
-
-          {introLabels.map((label, index) => (
-            <motion.div
-              key={label}
-              initial={{ opacity: 0, scale: 0.85 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 + index * 0.15 }}
-              className={`absolute ${floatingLabelPositions[index]}`}
-            >
-              <GlassPanel className="px-4 py-2">
-                <span className="font-heading text-xs font-semibold uppercase tracking-wide text-accent-emerald">
-                  {label}
-                </span>
-              </GlassPanel>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <div className="flex flex-col gap-6">
-          <SectionLabel>More Than Numbers</SectionLabel>
-
-          <div className="flex flex-col gap-5 text-base leading-relaxed text-ink-muted sm:text-lg">
-            {personal.introduction.map((paragraph, index) => (
-              <motion.p
-                key={index}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="max-w-prose"
-              >
-                {paragraph}
-              </motion.p>
-            ))}
-          </div>
-
-          <motion.blockquote
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="border-l-2 border-accent-blue py-1 pl-5 font-heading text-lg font-medium italic text-ink sm:text-xl"
+    <section id="profile" className="relative py-24 sm:py-28" aria-label="About Suresh Aravind R">
+      <div className="container-shell grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+        <div>
+          <SectionHeading
+            label="About"
+            title="Curious about the question behind the numbers"
+            subtitle="I combine analytical thinking, business context and practical development skills."
+          />
+          <a
+            href={personal.social.linkedin}
+            target="_blank"
+            rel="noreferrer"
+            className="button-quiet mt-7"
           >
-            &ldquo;{personal.valueStatement}&rdquo;
-          </motion.blockquote>
-
-          <motion.dl
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.35 }}
-            className="mt-2 grid grid-cols-2 gap-x-6 gap-y-4 rounded-2xl border border-ink-muted/10 bg-base-panel/40 p-6 sm:grid-cols-3"
-          >
-            {personal.infoGrid.map((item) => (
-              <div key={item.label}>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-ink-muted">{item.label}</dt>
-                <dd className="mt-1 text-sm font-medium text-ink">{item.value}</dd>
-              </div>
-            ))}
-          </motion.dl>
+            View LinkedIn profile
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-70px' }}
+          transition={{ duration: 0.55 }}
+          className="surface-card p-6 sm:p-8"
+        >
+          <div className="space-y-5 text-base leading-7 text-slate-300">
+            {personal.introduction.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+
+          <blockquote className="mt-7 rounded-2xl border border-sky-300/15 bg-sky-300/[0.055] p-5 font-heading text-lg leading-7 text-white sm:text-xl">
+            “{personal.valueStatement}”
+          </blockquote>
+
+          <dl className="mt-7 grid gap-x-6 gap-y-5 border-t border-white/10 pt-6 sm:grid-cols-2">
+            {personal.infoGrid.map((item) => (
+              <div key={item.label} className="flex items-start gap-3">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
+                <div>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">{item.label}</dt>
+                  <dd className="mt-1 text-sm text-slate-200">{item.value}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+        </motion.div>
       </div>
     </section>
   )

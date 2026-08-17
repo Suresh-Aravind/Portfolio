@@ -1,51 +1,38 @@
-import { ArrowRight, Download, Github, MessageCircle } from 'lucide-react'
-import MagneticButton from '../common/MagneticButton'
+import { ArrowRight, Download, Github } from 'lucide-react'
 import { scrollToSection } from '../../utils/scrollTo'
 import { personal } from '../../data/personal'
 
 export default function CTAButtons() {
   return (
-    <div className="flex flex-col gap-3 sm:flex-row">
-      <MagneticButton
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <button
         type="button"
         onClick={() => scrollToSection('work')}
-        className="group w-full shadow-[0_14px_40px_-14px_rgba(56,189,248,0.75)] sm:w-auto"
+        className="button-primary group"
       >
-        Explore my work
-        <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
-      </MagneticButton>
-      <MagneticButton
-        type="button"
-        variant="secondary"
-        onClick={() => scrollToSection('contact')}
-        className="group w-full sm:w-auto"
-      >
-        <MessageCircle className="h-4 w-4 text-accent-blue" aria-hidden="true" />
-        Start a conversation
-      </MagneticButton>
-      <MagneticButton
-        as="a"
+        View selected work
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      </button>
+      <a
         href={personal.resumeUrl}
         target="_blank"
         rel="noreferrer"
-        className="group w-full sm:w-auto"
-        aria-label="Open SURESH ARAVIND R resume"
+        className="button-secondary group"
+        aria-label="Open Suresh Aravind R's résumé"
       >
-        <Download className="h-4 w-4 text-accent-emerald transition-transform duration-200 group-hover:-translate-y-0.5" aria-hidden="true" />
-        Resume
-      </MagneticButton>
-      <MagneticButton
-        as="a"
+        <Download className="h-4 w-4 text-sky-300 transition-transform group-hover:-translate-y-0.5" aria-hidden="true" />
+        Download résumé
+      </a>
+      <a
         href={personal.social.github}
         target="_blank"
         rel="noreferrer"
-        variant="secondary"
-        className="group w-full sm:w-auto"
-        aria-label="Visit SURESH ARAVIND R on GitHub"
+        className="button-quiet"
+        aria-label="View Suresh Aravind R on GitHub"
       >
-        <Github className="h-4 w-4 text-violet-300 transition-transform duration-300 group-hover:rotate-12" aria-hidden="true" />
+        <Github className="h-4 w-4" aria-hidden="true" />
         GitHub
-      </MagneticButton>
+      </a>
     </div>
   )
 }

@@ -16,7 +16,7 @@ export default function ProcessStep({ step, isActive, onEnter }) {
           className={cn(
             'flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-heading text-sm font-semibold transition-colors duration-300',
             isActive
-              ? 'border-transparent bg-gradient-to-br from-accent-blue to-accent-emerald text-base'
+              ? 'border-transparent bg-gradient-to-br from-accent-blue to-accent-emerald text-slate-950'
               : 'border-ink-muted/25 text-ink-muted'
           )}
         >

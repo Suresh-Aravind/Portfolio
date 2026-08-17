@@ -10,7 +10,7 @@ export default function Lightbox({ open, onClose, children, label = 'Preview' })
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-base/85 p-6 backdrop-blur-sm"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-canvas/85 p-6 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={label}
@@ -28,7 +28,7 @@ export default function Lightbox({ open, onClose, children, label = 'Preview' })
               type="button"
               onClick={onClose}
               aria-label="Close preview"
-              className="absolute -top-4 -right-4 flex h-10 w-10 items-center justify-center rounded-full border border-ink-muted/20 bg-base-panel text-ink shadow-glass"
+              className="absolute -top-4 -right-4 flex h-10 w-10 items-center justify-center rounded-full border border-ink-muted/20 bg-canvas-panel text-ink shadow-glass"
             >
               <X className="h-5 w-5" aria-hidden="true" />
             </button>

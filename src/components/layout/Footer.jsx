@@ -1,64 +1,42 @@
-import { Heart } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { navItems } from '../../data/navigation'
 import { personal } from '../../data/personal'
-import { scrollToSection } from '../../utils/scrollTo'
 import SocialLinks from '../common/SocialLinks'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
-
-const footerNav = navItems.filter((item) => item.id !== 'home')
 
 export default function Footer() {
   const year = new Date().getFullYear()
-  const reducedMotion = useReducedMotion()
 
   return (
-    <motion.footer
-      initial={reducedMotion ? false : { opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: reducedMotion ? 0 : 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="border-t border-white/8 bg-slate-950/70"
-    >
-      <div className="container-shell flex flex-col gap-10 py-14 sm:py-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+    <footer className="border-t border-white/10 bg-[#050c16]">
+      <div className="container-shell py-12 sm:py-14">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="font-heading text-xl font-semibold text-ink">{personal.shortName}</p>
-            <p className="mt-1 text-sm text-ink-muted">Aspiring Data Analyst | Data Scientist</p>
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-ink-muted">
-              Building recruiter-friendly analytics projects, dashboards and data systems with a clear, polished presentation.
+            <a href="/#home" className="font-heading text-xl font-semibold text-white">{personal.shortName}</a>
+            <p className="mt-2 max-w-lg text-sm leading-6 text-slate-400">
+              Data Analyst / BI Developer building clear dashboards, thoughtful analysis and practical digital systems.
             </p>
           </div>
+          <a href={`mailto:${personal.email}`} className="group inline-flex items-center gap-2 text-sm font-semibold text-slate-200 transition hover:text-sky-200">
+            {personal.email}
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>
+        </div>
 
+        <div className="mt-9 flex flex-col gap-7 border-t border-white/10 pt-7 lg:flex-row lg:items-center lg:justify-between">
           <nav aria-label="Footer navigation">
-            <p className="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-ink-muted">Navigate</p>
-            <ul className="mt-4 flex flex-col gap-3">
-              {footerNav.map((item) => (
+            <ul className="flex flex-wrap gap-x-5 gap-y-3">
+              {navItems.map((item) => (
                 <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => scrollToSection(item.id)}
-                    className="text-sm text-ink-muted transition-colors duration-200 hover:text-accent-blue"
-                  >
-                    {item.label}
-                  </button>
+                  <a href={`/#${item.id}`} className="text-sm text-slate-500 transition hover:text-white">{item.label}</a>
                 </li>
               ))}
             </ul>
           </nav>
-
-          <div>
-            <p className="font-heading text-sm font-semibold uppercase tracking-[0.2em] text-ink-muted">Connect</p>
-            <SocialLinks className="mt-4" />
-            <p className="mt-5 text-sm text-ink-muted">Designed and developed by SURESH ARAVIND R.</p>
-          </div>
+          <SocialLinks />
         </div>
 
-        <div className="flex flex-col-reverse items-center gap-4 border-t border-white/8 pt-8 text-xs text-ink-muted sm:flex-row sm:justify-between">
-          <p>&copy; {year} {personal.shortName}. All rights reserved.</p>
-          <p className="inline-flex items-center gap-2 text-center sm:text-right"><Heart className="h-3.5 w-3.5 text-rose-400" />Built for opportunity</p>
-        </div>
+        <p className="mt-8 text-xs text-slate-600">© {year} {personal.shortName}. Designed and developed with care.</p>
       </div>
-    </motion.footer>
+    </footer>
   )
 }

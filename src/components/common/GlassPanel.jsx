@@ -4,7 +4,7 @@ export default function GlassPanel({ as: Tag = 'div', className, children, ...re
   return (
     <Tag
       className={cn(
-        'glass-panel elevation-surface rounded-2xl shadow-glass',
+        'surface-card rounded-2xl',
         className
       )}
       {...rest}

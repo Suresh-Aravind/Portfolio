@@ -1,15 +1,12 @@
-import { Suspense, lazy, useCallback, useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
 import FloatingNavbar from './components/layout/FloatingNavbar'
 import Footer from './components/layout/Footer'
 import ScrollProgress from './components/common/ScrollProgress'
 import BackToTop from './components/common/BackToTop'
-import CustomCursor from './components/common/CustomCursor'
 import PageTransition from './components/common/PageTransition'
-import LoadingExperience from './components/common/LoadingExperience'
 import ErrorBoundary from './components/common/ErrorBoundary'
-import AmbientEffects from './components/common/AmbientEffects'
 import Home from './pages/Home'
 import { useReducedMotion } from './hooks/useReducedMotion'
 
@@ -37,80 +34,73 @@ function ScrollToHash() {
 
 function PageFallback() {
   return (
-    <div className="flex min-h-screen items-center justify-center">
+    <div className="flex min-h-screen items-center justify-center" role="status" aria-live="polite">
       <div className="h-8 w-8 animate-spin rounded-full border-2 border-accent-blue border-t-transparent" />
+      <span className="sr-only">Loading page</span>
     </div>
   )
 }
 
 export default function App() {
-  const [loading, setLoading] = useState(true)
   const location = useLocation()
   const reducedMotion = useReducedMotion()
-  const handleLoadingComplete = useCallback(() => setLoading(false), [])
 
   return (
     <MotionConfig reducedMotion={reducedMotion ? 'always' : 'never'}>
-      {loading && <LoadingExperience onComplete={handleLoadingComplete} />}
+      <div className="relative min-h-screen">
+        <a
+          href="#main-content"
+          className="sr-only-focusable fixed left-4 top-4 z-[100] rounded-full bg-accent-blue px-4 py-2 text-sm font-semibold text-slate-950"
+        >
+          Skip to main content
+        </a>
 
-      {!loading && (
-        <div className="relative min-h-screen">
-          <AmbientEffects />
-          <a
-            href="#main-content"
-            className="sr-only-focusable fixed left-4 top-4 z-[100] rounded-full bg-accent-blue px-4 py-2 text-sm font-semibold text-base"
-          >
-            Skip to main content
-          </a>
+        <ScrollProgress />
+        <FloatingNavbar />
+        <ScrollToHash />
 
-          <ScrollProgress />
-          <CustomCursor />
-          <FloatingNavbar />
-          <ScrollToHash />
+        <main id="main-content">
+          <Suspense fallback={<PageFallback />}>
+            <AnimatePresence mode="wait">
+              <Routes location={location} key={location.pathname}>
+                <Route
+                  path="/"
+                  element={
+                    <ErrorBoundary>
+                      <PageTransition>
+                        <Home />
+                      </PageTransition>
+                    </ErrorBoundary>
+                  }
+                />
+                <Route
+                  path="/projects/:projectId"
+                  element={
+                    <ErrorBoundary>
+                      <PageTransition>
+                        <ProjectDetails />
+                      </PageTransition>
+                    </ErrorBoundary>
+                  }
+                />
+                <Route
+                  path="*"
+                  element={
+                    <ErrorBoundary>
+                      <PageTransition>
+                        <NotFound />
+                      </PageTransition>
+                    </ErrorBoundary>
+                  }
+                />
+              </Routes>
+            </AnimatePresence>
+          </Suspense>
+        </main>
 
-          <main id="main-content">
-            <Suspense fallback={<PageFallback />}>
-              <AnimatePresence mode="wait">
-                <Routes location={location} key={location.pathname}>
-                  <Route
-                    path="/"
-                    element={
-                      <ErrorBoundary>
-                        <PageTransition>
-                          <Home />
-                        </PageTransition>
-                      </ErrorBoundary>
-                    }
-                  />
-                  <Route
-                    path="/projects/:projectId"
-                    element={
-                      <ErrorBoundary>
-                        <PageTransition>
-                          <ProjectDetails />
-                        </PageTransition>
-                      </ErrorBoundary>
-                    }
-                  />
-                  <Route
-                    path="*"
-                    element={
-                      <ErrorBoundary>
-                        <PageTransition>
-                          <NotFound />
-                        </PageTransition>
-                      </ErrorBoundary>
-                    }
-                  />
-                </Routes>
-              </AnimatePresence>
-            </Suspense>
-          </main>
-
-          <Footer />
-          <BackToTop />
-        </div>
-      )}
+        <Footer />
+        <BackToTop />
+      </div>
     </MotionConfig>
   )
 }

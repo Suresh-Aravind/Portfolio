@@ -82,7 +82,7 @@ export default function ProjectFeature({ project, reverse = false, fullWidth = f
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${project.caseStudyLabel || 'View Case Study'} for ${project.title} (opens in a new tab)`}
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-blue to-accent-emerald px-5 py-2.5 font-heading text-sm font-semibold text-base"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-blue to-accent-emerald px-5 py-2.5 font-heading text-sm font-semibold text-slate-950"
               >
                 {project.caseStudyLabel || 'View Case Study'}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

@@ -40,7 +40,7 @@ VITE_EMAILJS_TEMPLATE_ID=your_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
-If these are left unset, the contact form will still validate and simulate a successful submission in the UI (useful for local development/demo), but no real email will be sent.
+If these are left unset, the contact form opens the visitor's email app with a pre-filled draft. It never reports a message as sent unless EmailJS confirms delivery.
 
 ### 4. Run the dev server
 

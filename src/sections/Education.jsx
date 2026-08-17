@@ -26,7 +26,7 @@ export default function Education() {
             >
               <GlassPanel className="relative p-7">
                 <div
-                  className="absolute -left-2 top-6 hidden h-4 w-4 rotate-45 border-b border-l border-ink-muted/15 bg-base-panel/60 sm:block"
+                  className="absolute -left-2 top-6 hidden h-4 w-4 rotate-45 border-b border-l border-ink-muted/15 bg-canvas-panel/60 sm:block"
                   aria-hidden="true"
                 />
                 <div className="flex items-start gap-4">

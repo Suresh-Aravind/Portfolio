@@ -32,7 +32,7 @@ function ProcessVisual({ activeIndex }) {
         <motion.div
           animate={{ rotate: activeIndex * 72, scale: 1 + activeIndex * 0.03 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="flex h-32 w-32 items-center justify-center rounded-3xl border border-ink-muted/15 bg-base-panel/70 shadow-glass backdrop-blur-xl"
+          className="flex h-32 w-32 items-center justify-center rounded-3xl border border-ink-muted/15 bg-canvas-panel/70 shadow-glass backdrop-blur-xl"
         >
           <motion.span
             key={activeIndex}

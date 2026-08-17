@@ -2,26 +2,24 @@ import { motion } from 'framer-motion'
 import Seo from '../components/common/Seo'
 import ErrorBoundary from '../components/common/ErrorBoundary'
 import Hero from '../sections/Hero'
-import Introduction from '../sections/Introduction'
-import CareerFocus from '../sections/CareerFocus'
-import Skills from '../sections/Skills'
 import Dashboards from '../sections/Dashboards'
+import Projects from '../sections/Projects'
+import Skills from '../sections/Skills'
 import Experience from '../sections/Experience'
+import Introduction from '../sections/Introduction'
 import Education from '../sections/Education'
-import Process from '../sections/Process'
 import Certifications from '../sections/Certifications'
 import Contact from '../sections/Contact'
 import { useReducedMotion } from '../hooks/useReducedMotion'
 
 const sections = [
   Hero,
-  Introduction,
-  CareerFocus,
-  Skills,
   Dashboards,
+  Projects,
+  Skills,
   Experience,
+  Introduction,
   Education,
-  Process,
   Certifications,
   Contact,
 ]
@@ -32,24 +30,19 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="SURESH ARAVIND R | Data Analyst and Business Analyst"
-        description="Professional portfolio of SURESH ARAVIND R, an Artificial Intelligence and Data Science student specialising in Power BI, SQL, Python, data analytics, business analysis and dashboard development."
+        title="SURESH ARAVIND R | Data Analyst & BI Developer"
+        description="Portfolio of SURESH ARAVIND R, a Data Analyst and BI Developer creating Power BI dashboards, data analysis and practical business systems."
         path="/"
       />
       {sections.map((SectionComponent, index) => (
         <motion.div
           key={SectionComponent.name}
-          className={`portfolio-slide portfolio-slide--${index % 4}`}
+          className={index % 2 === 0 ? 'section-wrap' : 'section-wrap section-wrap--tinted'}
           initial={reducedMotion || index === 0 ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.08 }}
           transition={{ duration: reducedMotion ? 0 : 0.48, ease: [0.16, 1, 0.3, 1] }}
         >
-          <div className="portfolio-slide__visual" aria-hidden="true">
-            <span className="portfolio-slide__ring portfolio-slide__ring--outer" />
-            <span className="portfolio-slide__ring portfolio-slide__ring--inner" />
-            <span className="portfolio-slide__core" />
-          </div>
           <ErrorBoundary>
             <SectionComponent />
           </ErrorBoundary>

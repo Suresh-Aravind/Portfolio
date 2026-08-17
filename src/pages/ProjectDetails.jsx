@@ -30,11 +30,11 @@ export default function ProjectDetails() {
       <article className="relative py-28 sm:py-32">
         <div className="container-shell">
           <Link
-            to="/#work"
+            to="/#projects"
             className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted transition-colors duration-200 hover:text-accent-blue"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Back to Projects
+            Back to projects
           </Link>
 
           <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
@@ -90,7 +90,7 @@ export default function ProjectDetails() {
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-blue to-accent-emerald px-5 py-2.5 font-heading text-sm font-semibold text-base"
+                      className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-accent-blue to-accent-emerald px-5 py-2.5 font-heading text-sm font-semibold text-slate-950"
                     >
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
                       {project.liveLabel || 'View Project'}

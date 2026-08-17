@@ -6,7 +6,7 @@ export const personal = {
   roles: ['Data Analyst', 'Business Analyst', 'AI and Data Science Student', 'Dashboard Developer'],
   location: 'Tirunelveli, Tamil Nadu, India',
   email: 'suresh13112005@gmail.com',
-  emailComposeUrl: 'https://mail.google.com/mail/?view=cm&fs=1&to=suresh13112005@gmail.com',
+  emailComposeUrl: 'mailto:suresh13112005@gmail.com',
   phone: '8946051391',
   phoneDisplay: '+91 89460 51391',
   education: {

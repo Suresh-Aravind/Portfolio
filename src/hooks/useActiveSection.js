@@ -47,7 +47,6 @@ export function useActiveSection(sectionIds) {
       window.removeEventListener('resize', onScroll)
       if (frame !== null) cancelAnimationFrame(frame)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sectionIds])
 
   return activeId
