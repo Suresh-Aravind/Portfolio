@@ -19,7 +19,7 @@ export default function Certifications() {
           className="mb-14"
         />
 
-        <div className="flex flex-wrap justify-center gap-6">
+        <div className="grid auto-rows-fr grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visibleCertifications.map((certificate, index) => (
             <motion.div
               key={certificate.id}
@@ -27,7 +27,7 @@ export default function Certifications() {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: (index % 4) * 0.08, ease: 'easeOut' }}
-              className="flex w-full sm:w-[calc(50%-0.75rem)] xl:w-[calc(33.333%-1rem)]"
+              className="h-full min-w-0"
             >
               <CertificateCard certificate={certificate} className="w-full" />
             </motion.div>
